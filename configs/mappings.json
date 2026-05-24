@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "제스처 ↔ macOS 액션 매핑. action은 actions.py에서 실제 시스템 호출로 변환됨.",
+
+  "static": {
+    "open_palm":    { "action": "play_pause",    "description": "손바닥 펼침 → 재생/일시정지" },
+    "fist":         { "action": "idle",          "description": "주먹 → 아무 동작 없음 (idle)" },
+    "v_sign":       { "action": "screenshot",    "description": "V 사인 → 스크린샷 (Cmd+Shift+3)" },
+    "thumb_up":     { "action": "volume_up",     "description": "엄지 위 → 볼륨 업" },
+    "thumb_down":   { "action": "volume_down",   "description": "엄지 아래 → 볼륨 다운" },
+    "index_one":    { "action": "spotlight",     "description": "검지 하나 → Spotlight (Cmd+Space)" }
+  },
+
+  "dynamic": {
+    "swipe_right":  { "action": "next_track",      "description": "오른쪽 스와이프 → 다음 트랙" },
+    "swipe_left":   { "action": "prev_track",      "description": "왼쪽 스와이프 → 이전 트랙" },
+    "swipe_up":     { "action": "mission_control", "description": "위 스와이프 → 미션 컨트롤" },
+    "swipe_down":   { "action": "show_desktop",    "description": "아래 스와이프 → 데스크탑 보기" },
+    "circle":       { "action": "lock_screen",     "description": "원 그리기 → 화면 잠금" },
+    "wave":         { "action": "notification",    "description": "흔들기 → 알림 센터" }
+  },
+
+  "thresholds": {
+    "static_confidence":  0.80,
+    "dynamic_confidence": 0.85,
+    "static_cooldown_sec":  1.5,
+    "dynamic_cooldown_sec": 0.5
+  }
+}

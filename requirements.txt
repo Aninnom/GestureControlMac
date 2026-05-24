@@ -1,0 +1,28 @@
+# GestureControlMac — Python 3.12 / macOS 13+ (Apple Silicon)
+# 설치: pip install -r requirements.txt
+
+# --- Computer Vision ---
+mediapipe>=0.10.14            # 손 랜드마크(21 keypoints) 추출
+opencv-python>=4.9.0          # 카메라 캡처 + 영상 시각화
+
+# --- Deep Learning (PyTorch + MPS) ---
+torch>=2.3.0                  # MLP / LSTM 모델 학습 (Apple Silicon MPS 가속)
+torchvision>=0.18.0           # PyTorch 표준 동반 패키지
+
+# --- Numeric ---
+numpy>=1.26.0                 # 좌표 정규화, 배열 연산
+
+# --- GUI ---
+PyQt6>=6.6.0                  # 데스크탑 앱 (메인 + 데이터 수집 UI)
+
+# --- macOS 제어 ---
+pyautogui>=0.9.54             # 마우스/키보드 자동화
+pynput>=1.7.6                 # 키 조합 정밀 제어
+
+# --- 학습 보조 도구 ---
+matplotlib>=3.8.0             # loss curve, 혼동행렬 시각화
+tqdm>=4.66.0                  # 학습/수집 진행률 표시
+
+# --- 코드 품질 (선택) ---
+# black>=24.0.0               # 코드 포매터
+# ruff>=0.4.0                 # 린터 (빠른 pylint 대안)
