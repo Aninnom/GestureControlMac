@@ -34,10 +34,11 @@ data/dynamic/*.npz
 !data/static/.gitkeep
 !data/dynamic/.gitkeep
 
-# --- 학습된 모델 (용량 큼 — 별도 저장소 사용 권장) ---
+# --- 학습된 모델 + 사전학습 모델 (용량 큼 — 다운로드 가능) ---
 models/*.pt
 models/*.pth
 models/*.onnx
+models/*.task              # MediaPipe Tasks 모델 (download_models.py로 받음)
 !models/.gitkeep
 
 # --- 로그 ---

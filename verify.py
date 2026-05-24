@@ -9,6 +9,7 @@
 """
 import sys
 import platform
+from pathlib import Path
 
 
 def check(name: str, fn):
@@ -61,20 +62,31 @@ def main() -> int:
 
     results.append(check("MPS (Apple Silicon GPU)", mps_check))
 
-    # --- MediaPipe Hands 로드 검증 ---
-    print("\n[3] MediaPipe Hands 모듈 로드")
+    # --- MediaPipe Tasks API (HandLandmarker) 로드 검증 ---
+    # MediaPipe 0.10 후반부터 legacy `mp.solutions`가 제거됨 → Tasks API 사용
+    print("\n[3] MediaPipe HandLandmarker (Tasks API) 로드")
 
     def mp_check():
-        import mediapipe as mp
-        hands = mp.solutions.hands.Hands(
-            static_image_mode=False,
-            max_num_hands=1,
-            min_detection_confidence=0.5,
-        )
-        hands.close()
-        return "Hands solution loaded & closed cleanly"
+        from mediapipe.tasks import python as mp_python
+        from mediapipe.tasks.python import vision as mp_vision
 
-    results.append(check("mp.solutions.hands.Hands", mp_check))
+        model_path = Path(__file__).resolve().parent / "models" / "hand_landmarker.task"
+        if not model_path.exists():
+            raise FileNotFoundError(
+                f"{model_path} 없음. 먼저 `python scripts/download_models.py` 실행 필요"
+            )
+
+        base_options = mp_python.BaseOptions(model_asset_path=str(model_path))
+        options = mp_vision.HandLandmarkerOptions(
+            base_options=base_options,
+            num_hands=1,
+            running_mode=mp_vision.RunningMode.IMAGE,
+        )
+        detector = mp_vision.HandLandmarker.create_from_options(options)
+        detector.close()
+        return f"HandLandmarker loaded & closed cleanly ({model_path.stat().st_size / 1024:.1f} KB model)"
+
+    results.append(check("mediapipe.tasks HandLandmarker", mp_check))
 
     # --- 결과 요약 ---
     print("\n" + "=" * 60)

@@ -105,11 +105,17 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. macOS 권한 설정
+### 2. MediaPipe 모델 다운로드
+MediaPipe 0.10 후반부터 Tasks API로 통합되면서 모델 파일(`.task`)을 별도 다운로드해야 합니다.
+```bash
+python scripts/download_models.py
+```
+
+### 3. macOS 권한 설정
 1. **카메라**: 첫 실행 시 자동 요청됨 — 허용
 2. **접근성**: 시스템 설정 → 개인정보 보호 및 보안 → 접근성 → 터미널(또는 사용 IDE) 추가
 
-### 3. 실행
+### 4. 실행
 ```bash
 # 데이터 수집
 python -m src.collector
